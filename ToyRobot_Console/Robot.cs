@@ -142,5 +142,42 @@
 					break;
 			}
 		}
+
+		/// <summary>
+		/// receives text command, parses it and calls relevant method
+		/// </summary>
+		/// <param name="command"></param>
+		/// <exception cref="NotImplementedException"></exception>
+		public void ProcessCommand(string command)
+		{
+			if (command == "MOVE")
+				Move();
+			else if (command == "LEFT")
+				Left();
+			else if (command == "RIGHT")
+				Right();
+			else if (command.StartsWith("PLACE"))
+			{   // e.g. PLACE 0,0,NORTH (good)
+				// PLACE 99,77,RUBBISH (bad)
+				var coords = command.Substring(6).Split(',');
+				if (coords.Length == 3 &&
+					int.TryParse(coords[0], out int x) &&
+					int.TryParse(coords[1], out int y) &&
+					Enum.TryParse(coords[2], out Direction facing))
+				{
+					Place(x, y, facing);
+				}
+			}
+			else if (command == "REPORT")
+			{
+				var report = Report();
+				if (!string.IsNullOrEmpty(report))
+					Console.WriteLine(report);
+			}
+			else
+			{
+				Console.WriteLine("Ignoring invalid command: " + command);
+			}
+		}
 	}
 }
