@@ -17,16 +17,11 @@
 
 		public Direction Facing { get; set; }
 
-		public int X { get; set; }
+		private int X { get; set; }
 
-		public int Y { get; set; }
+		private int Y { get; set; }
 
-		private bool Onboard { get; set; }
-
-		public bool IsOnBoard()
-		{
-			return Onboard;
-		}
+		public bool Onboard { get; set; }
 
 		public void Left()
 		{
@@ -53,6 +48,9 @@
 				case Direction.EAST:
 					Facing = Direction.NORTH;
 					break;
+
+				default:
+					throw new ArgumentOutOfRangeException();
 			}
 		}
 
@@ -81,18 +79,21 @@
 				case Direction.WEST:
 					if (X > 0) X -= 1;
 					break;
+
+				default:
+					throw new ArgumentOutOfRangeException();
 			}
 		}
 
 		public void Place(int x, int y, Direction facing)
 		{
-			if (x < 0 || x > Board.Width)
+			if (x is < 0 or > Board.Width)
 			{
 				Console.WriteLine("Invalid X coordinate in Place command :" + x);
 				return;
 			}
 
-			if (y < 0 || y > Board.Height)
+			if (y is < 0 or > Board.Height)
 			{
 				Console.WriteLine("Invalid Y coordinate in Place command :" + y);
 				return;
@@ -140,6 +141,9 @@
 				case Direction.WEST:
 					Facing = Direction.NORTH;
 					break;
+
+				default:
+					throw new ArgumentOutOfRangeException();
 			}
 		}
 
@@ -161,7 +165,8 @@
 			else if (command.StartsWith("PLACE"))
 			{   // e.g. PLACE 0,0,NORTH (good)
 				// PLACE 99,77,RUBBISH (bad)
-				var coords = command.Substring(6).Split(',');
+				var coords = command.Substring(6).Split(','); // get text after PLACE and split by ,
+
 				if (coords.Length == 3 &&
 					int.TryParse(coords[0], out int x) &&
 					int.TryParse(coords[1], out int y) &&
