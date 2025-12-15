@@ -9,7 +9,7 @@
 Using xunit.net, there are 11 test cases in the ToyRobot_Tests project, UnitTests.cs file. After updating nuget packages, the tests suite should run with all tests passing.
 
 ### Manual 
-Running the ToyRobot_Console project, choose A: Manual option and enter commands manuualy. 
+Running the ToyRobot_Console project, choose A: Manual option and enter commands manualy. 
 Type 'EXIT' to close
 
 ### Commands.txt
@@ -24,4 +24,9 @@ Written in C#, Visual Studio 2026, .Net 9.0
 - xunit.net v2.9.3
 
 
+## TODO
+Given more time, I would implement
+- Graphical output in console showing position of robot in grid, with colours etc
+- make better use of testing setup & teardown, common robot subject under test etc
+- logging & exception handling
 
