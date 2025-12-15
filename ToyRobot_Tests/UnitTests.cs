@@ -132,5 +132,41 @@ namespace ToyRobot_Tests
 			robot.Right();
 			Assert.Equal("0,0,NORTH", robot.Report());
 		}
+
+		[Fact]
+		public void GivenRobotOffBoardWhenValidPlaceCalledThenRobotOnBoard()
+		{
+			// Arrange
+			var robot = new Robot();
+			Assert.False(robot.IsOnBoard());
+
+			// Act
+			robot.Place(2, 2, "NORTH"); // off the board
+			Assert.Equal("2,2,NORTH", robot.Report());
+
+			// Assert
+			Assert.True(robot.IsOnBoard());
+		}
+
+		// tests 4 edges of bad placement
+		[Fact]
+		public void GivenRobotOffBoardWhenInvalidPlaceCalledThenRobotRemainsOffBoard()
+		{
+			// Arrange
+			var robot = new Robot();
+			Assert.False(robot.IsOnBoard());
+
+			// Act - Test bad X
+			robot.Place(-1, 2, "NORTH"); // invalid X, too low
+			Assert.False(robot.IsOnBoard());
+			robot.Place(Board.TableWidth + 1, 2, "NORTH"); // invalid X, too wide
+			Assert.False(robot.IsOnBoard());
+
+			// Act - Test bad Y
+			robot.Place(2, -1, "NORTH"); // invalid Y, too low
+			Assert.False(robot.IsOnBoard());
+			robot.Place(2, Board.TableHeight + 1, "NORTH"); // invalid Y, too high
+			Assert.False(robot.IsOnBoard());
+		}
 	}
 }

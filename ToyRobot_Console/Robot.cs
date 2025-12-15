@@ -2,11 +2,29 @@
 {
 	public class Robot
 	{
+		public Robot()
+		{
+			Onboard = false;
+		}
+
 		public void Place(int x, int y, string facing)
 		{
+			if (x < 0 || x > Board.TableWidth)
+			{
+				Console.WriteLine("Invalid X coordinate in Place command :" + x);
+				return;
+			}
+
+			if (y < 0 || y > Board.TableHeight)
+			{
+				Console.WriteLine("Invalid Y coordinate in Place command :" + y);
+				return;
+			}
+
 			X = x;
 			Y = y;
 			Facing = facing;
+			Onboard = true;
 		}
 
 		public int X { get; set; }
@@ -85,5 +103,12 @@
 					break;
 			}
 		}
+
+		public bool IsOnBoard()
+		{
+			return Onboard;
+		}
+
+		public bool Onboard { get; set; }
 	}
 }
