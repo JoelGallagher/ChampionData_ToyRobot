@@ -150,6 +150,8 @@
 		/// <exception cref="NotImplementedException"></exception>
 		public void ProcessCommand(string command)
 		{
+			command = command.ToUpper();
+
 			if (command == "MOVE")
 				Move();
 			else if (command == "LEFT")
@@ -163,7 +165,7 @@
 				if (coords.Length == 3 &&
 					int.TryParse(coords[0], out int x) &&
 					int.TryParse(coords[1], out int y) &&
-					Enum.TryParse(coords[2], out Direction facing))
+					Enum.TryParse(coords[2].ToUpper(), out Direction facing))
 				{
 					Place(x, y, facing);
 				}

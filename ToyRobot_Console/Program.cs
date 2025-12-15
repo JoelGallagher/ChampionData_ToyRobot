@@ -30,6 +30,23 @@ else
 
 void ManualInput()
 {
+	Console.WriteLine();
+	Console.WriteLine("Manual Input Mode:");
+	Console.WriteLine("Enter commands to control the robot.");
+	Console.WriteLine("Type 'EXIT' to quit.");
+	Console.WriteLine();
+	var robot = new Robot();
+	while (true)
+	{
+		Console.Write("Enter Command: ");
+		var command = Console.ReadLine();
+		if (command.ToUpper() == "EXIT")
+		{
+			Console.WriteLine("Exiting Manual Input Mode.");
+			break;
+		}
+		robot.ProcessCommand(command);
+	}
 }
 
 void PredefinedCommands()
