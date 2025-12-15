@@ -7,15 +7,15 @@
 			Onboard = false;
 		}
 
-		public void Place(int x, int y, string facing)
+		public void Place(int x, int y, Direction facing)
 		{
-			if (x < 0 || x > Board.TableWidth)
+			if (x < 0 || x > Board.Width)
 			{
 				Console.WriteLine("Invalid X coordinate in Place command :" + x);
 				return;
 			}
 
-			if (y < 0 || y > Board.TableHeight)
+			if (y < 0 || y > Board.Height)
 			{
 				Console.WriteLine("Invalid Y coordinate in Place command :" + y);
 				return;
@@ -31,7 +31,7 @@
 
 		public int Y { get; set; }
 
-		public string Facing { get; set; }
+		public Direction Facing { get; set; }
 
 		public string Report()
 		{
@@ -42,19 +42,19 @@
 		{
 			switch (Facing)
 			{
-				case "NORTH":
-					if (Y < Board.TableHeight) Y += 1;
+				case Direction.NORTH:
+					if (Y < Board.Height) Y += 1;
 					break;
 
-				case "SOUTH":
+				case Direction.SOUTH:
 					if (Y > 0) Y -= 1;
 					break;
 
-				case "EAST":
-					if (X < Board.TableHeight) X += 1;
+				case Direction.EAST:
+					if (X < Board.Height) X += 1;
 					break;
 
-				case "WEST":
+				case Direction.WEST:
 					if (X > 0) X -= 1;
 					break;
 			}
@@ -64,20 +64,20 @@
 		{
 			switch (Facing)
 			{
-				case "NORTH":
-					Facing = "WEST";
+				case Direction.NORTH:
+					Facing = Direction.WEST;
 					break;
 
-				case "WEST":
-					Facing = "SOUTH";
+				case Direction.WEST:
+					Facing = Direction.SOUTH;
 					break;
 
-				case "SOUTH":
-					Facing = "EAST";
+				case Direction.SOUTH:
+					Facing = Direction.EAST;
 					break;
 
-				case "EAST":
-					Facing = "NORTH";
+				case Direction.EAST:
+					Facing = Direction.NORTH;
 					break;
 			}
 		}
@@ -86,20 +86,20 @@
 		{
 			switch (Facing)
 			{
-				case "NORTH":
-					Facing = "EAST";
+				case Direction.NORTH:
+					Facing = Direction.EAST;
 					break;
 
-				case "EAST":
-					Facing = "SOUTH";
+				case Direction.EAST:
+					Facing = Direction.SOUTH;
 					break;
 
-				case "SOUTH":
-					Facing = "WEST";
+				case Direction.SOUTH:
+					Facing = Direction.WEST;
 					break;
 
-				case "WEST":
-					Facing = "NORTH";
+				case Direction.WEST:
+					Facing = Direction.NORTH;
 					break;
 			}
 		}
@@ -110,5 +110,13 @@
 		}
 
 		public bool Onboard { get; set; }
+	}
+
+	public enum Direction
+	{
+		NORTH,
+		SOUTH,
+		EAST,
+		WEST
 	}
 }

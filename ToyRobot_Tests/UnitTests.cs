@@ -12,7 +12,7 @@ namespace ToyRobot_Tests
 			var robot = new Robot();
 			var x = 2;
 			var y = 3;
-			var facing = "NORTH";
+			var facing = Direction.NORTH;
 
 			// Act
 			robot.Place(x, y, facing);
@@ -27,7 +27,7 @@ namespace ToyRobot_Tests
 		{
 			// Arrange
 			var robot = new Robot();
-			robot.Place(0, 0, "NORTH");
+			robot.Place(0, 0, Direction.NORTH);
 			var report = robot.Report();
 			Assert.Equal("0,0,NORTH", report);
 
@@ -54,7 +54,7 @@ namespace ToyRobot_Tests
 		{
 			// Arrange
 			var robot = new Robot();
-			robot.Place(1, 0, "WEST");
+			robot.Place(1, 0, Direction.WEST);
 			Assert.Equal("1,0,WEST", robot.Report());
 
 			// Act
@@ -74,19 +74,19 @@ namespace ToyRobot_Tests
 		{
 			// Bottom edge - SOUTH test
 			var robot = new Robot();
-			robot.Place(0, 0, "SOUTH");
+			robot.Place(0, 0, Direction.SOUTH);
 			Assert.Equal("0,0,SOUTH", robot.Report()); // confirm on southern edge
 			robot.Move();
 			Assert.Equal("0,0,SOUTH", robot.Report()); // confirm no movement
 
 			// Right edge - EAST test
-			robot.Place(Board.TableWidth, 0, "EAST");
+			robot.Place(Board.Width, 0, Direction.EAST);
 			Assert.Equal("4,0,EAST", robot.Report()); // confirm on eastern edge
 			robot.Move();
 			Assert.Equal("4,0,EAST", robot.Report()); // confirm no movement
 
 			// Top edge - NORTH test
-			robot.Place(0, Board.TableHeight, "NORTH");
+			robot.Place(0, Board.Height, Direction.NORTH);
 			Assert.Equal("0,4,NORTH", robot.Report()); // confirm on northern edge
 			robot.Move();
 			Assert.Equal("0,4,NORTH", robot.Report()); // confirm no movement
@@ -97,7 +97,7 @@ namespace ToyRobot_Tests
 		{
 			// Arrange
 			var robot = new Robot();
-			robot.Place(0, 0, "NORTH");
+			robot.Place(0, 0, Direction.NORTH);
 			Assert.Equal("0,0,NORTH", robot.Report());
 
 			// Act & Assert
@@ -119,7 +119,7 @@ namespace ToyRobot_Tests
 		{
 			// Arrange
 			var robot = new Robot();
-			robot.Place(0, 0, "NORTH");
+			robot.Place(0, 0, Direction.NORTH);
 			Assert.Equal("0,0,NORTH", robot.Report());
 
 			// Act & Assert
@@ -141,7 +141,7 @@ namespace ToyRobot_Tests
 			Assert.False(robot.IsOnBoard());
 
 			// Act
-			robot.Place(2, 2, "NORTH"); // off the board
+			robot.Place(2, 2, Direction.NORTH); // off the board
 			Assert.Equal("2,2,NORTH", robot.Report());
 
 			// Assert
@@ -157,15 +157,15 @@ namespace ToyRobot_Tests
 			Assert.False(robot.IsOnBoard());
 
 			// Act - Test bad X
-			robot.Place(-1, 2, "NORTH"); // invalid X, too low
+			robot.Place(-1, 2, Direction.NORTH); // invalid X, too low
 			Assert.False(robot.IsOnBoard());
-			robot.Place(Board.TableWidth + 1, 2, "NORTH"); // invalid X, too wide
+			robot.Place(Board.Width + 1, 2, Direction.NORTH); // invalid X, too wide
 			Assert.False(robot.IsOnBoard());
 
 			// Act - Test bad Y
-			robot.Place(2, -1, "NORTH"); // invalid Y, too low
+			robot.Place(2, -1, Direction.NORTH); // invalid Y, too low
 			Assert.False(robot.IsOnBoard());
-			robot.Place(2, Board.TableHeight + 1, "NORTH"); // invalid Y, too high
+			robot.Place(2, Board.Height + 1, Direction.NORTH); // invalid Y, too high
 			Assert.False(robot.IsOnBoard());
 		}
 	}
