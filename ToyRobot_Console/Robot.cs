@@ -41,5 +41,49 @@
 					break;
 			}
 		}
+
+		public void Left()
+		{
+			switch (Facing)
+			{
+				case "NORTH":
+					Facing = "WEST";
+					break;
+
+				case "WEST":
+					Facing = "SOUTH";
+					break;
+
+				case "SOUTH":
+					Facing = "EAST";
+					break;
+
+				case "EAST":
+					Facing = "NORTH";
+					break;
+			}
+		}
+
+		public void Right()
+		{
+			switch (Facing)
+			{
+				case "NORTH":
+					Facing = "EAST";
+					break;
+
+				case "EAST":
+					Facing = "SOUTH";
+					break;
+
+				case "SOUTH":
+					Facing = "WEST";
+					break;
+
+				case "WEST":
+					Facing = "NORTH";
+					break;
+			}
+		}
 	}
 }

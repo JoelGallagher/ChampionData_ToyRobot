@@ -60,9 +60,9 @@ namespace ToyRobot_Tests
 			// Act
 			robot.Move();
 			Assert.Equal("0,0,WEST", robot.Report()); // confirm moved to edge
-
 			robot.Move(); // try to move off table
-						  // Assert
+
+			// Assert
 			Assert.Equal("0,0,WEST", robot.Report()); // confirm no movement
 		}
 
@@ -90,6 +90,47 @@ namespace ToyRobot_Tests
 			Assert.Equal("0,4,NORTH", robot.Report()); // confirm on northern edge
 			robot.Move();
 			Assert.Equal("0,4,NORTH", robot.Report()); // confirm no movement
+		}
+
+		[Fact]
+		public void GivenNorthFacingRobotWhenManyLeftsThenRobotRotates()
+		{
+			// Arrange
+			var robot = new Robot();
+			robot.Place(0, 0, "NORTH");
+			Assert.Equal("0,0,NORTH", robot.Report());
+
+			// Act & Assert
+			robot.Left();
+			Assert.Equal("0,0,WEST", robot.Report());
+
+			robot.Left();
+			Assert.Equal("0,0,SOUTH", robot.Report());
+
+			robot.Left();
+			Assert.Equal("0,0,EAST", robot.Report());
+
+			robot.Left();
+			Assert.Equal("0,0,NORTH", robot.Report());
+		}
+
+		[Fact]
+		public void GivenNorthFacingRobotWhenManyRightsThenRobotRotates()
+		{
+			// Arrange
+			var robot = new Robot();
+			robot.Place(0, 0, "NORTH");
+			Assert.Equal("0,0,NORTH", robot.Report());
+
+			// Act & Assert
+			robot.Right();
+			Assert.Equal("0,0,EAST", robot.Report());
+			robot.Right();
+			Assert.Equal("0,0,SOUTH", robot.Report());
+			robot.Right();
+			Assert.Equal("0,0,WEST", robot.Report());
+			robot.Right();
+			Assert.Equal("0,0,NORTH", robot.Report());
 		}
 	}
 }
