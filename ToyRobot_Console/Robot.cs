@@ -1,10 +1,87 @@
 ﻿namespace ToyRobot_Console
 {
+	public enum Direction
+	{
+		NORTH,
+		SOUTH,
+		EAST,
+		WEST
+	}
+
 	public class Robot
 	{
 		public Robot()
 		{
 			Onboard = false;
+		}
+
+		public Direction Facing { get; set; }
+
+		public int X { get; set; }
+
+		public int Y { get; set; }
+
+		private bool Onboard { get; set; }
+
+		public bool IsOnBoard()
+		{
+			return Onboard;
+		}
+
+		public void Left()
+		{
+			if (!Onboard)
+			{
+				Console.WriteLine("Ignoring Left command - Robot is not on the board");
+				return;
+			}
+
+			switch (Facing)
+			{
+				case Direction.NORTH:
+					Facing = Direction.WEST;
+					break;
+
+				case Direction.WEST:
+					Facing = Direction.SOUTH;
+					break;
+
+				case Direction.SOUTH:
+					Facing = Direction.EAST;
+					break;
+
+				case Direction.EAST:
+					Facing = Direction.NORTH;
+					break;
+			}
+		}
+
+		public void Move()
+		{
+			if (!Onboard)
+			{
+				Console.WriteLine("Ignoring Move command - Robot is not on the board");
+				return;
+			}
+
+			switch (Facing)
+			{
+				case Direction.NORTH:
+					if (Y < Board.Height) Y += 1;
+					break;
+
+				case Direction.SOUTH:
+					if (Y > 0) Y -= 1;
+					break;
+
+				case Direction.EAST:
+					if (X < Board.Height) X += 1;
+					break;
+
+				case Direction.WEST:
+					if (X > 0) X -= 1;
+					break;
+			}
 		}
 
 		public void Place(int x, int y, Direction facing)
@@ -27,63 +104,25 @@
 			Onboard = true;
 		}
 
-		public int X { get; set; }
-
-		public int Y { get; set; }
-
-		public Direction Facing { get; set; }
-
 		public string Report()
 		{
+			if (!Onboard)
+			{
+				Console.WriteLine("Ignoring Report command - Robot is not on the board");
+				return string.Empty;
+			}
+
 			return $"{X},{Y},{Facing}";
-		}
-
-		public void Move()
-		{
-			switch (Facing)
-			{
-				case Direction.NORTH:
-					if (Y < Board.Height) Y += 1;
-					break;
-
-				case Direction.SOUTH:
-					if (Y > 0) Y -= 1;
-					break;
-
-				case Direction.EAST:
-					if (X < Board.Height) X += 1;
-					break;
-
-				case Direction.WEST:
-					if (X > 0) X -= 1;
-					break;
-			}
-		}
-
-		public void Left()
-		{
-			switch (Facing)
-			{
-				case Direction.NORTH:
-					Facing = Direction.WEST;
-					break;
-
-				case Direction.WEST:
-					Facing = Direction.SOUTH;
-					break;
-
-				case Direction.SOUTH:
-					Facing = Direction.EAST;
-					break;
-
-				case Direction.EAST:
-					Facing = Direction.NORTH;
-					break;
-			}
 		}
 
 		public void Right()
 		{
+			if (!Onboard)
+			{
+				Console.WriteLine("Ignoring Right command - Robot is not on the board");
+				return;
+			}
+
 			switch (Facing)
 			{
 				case Direction.NORTH:
@@ -103,20 +142,5 @@
 					break;
 			}
 		}
-
-		public bool IsOnBoard()
-		{
-			return Onboard;
-		}
-
-		public bool Onboard { get; set; }
-	}
-
-	public enum Direction
-	{
-		NORTH,
-		SOUTH,
-		EAST,
-		WEST
 	}
 }

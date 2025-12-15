@@ -168,5 +168,54 @@ namespace ToyRobot_Tests
 			robot.Place(2, Board.Height + 1, Direction.NORTH); // invalid Y, too high
 			Assert.False(robot.IsOnBoard());
 		}
+
+		[Fact]
+		public void GivenRobotOffBoardWhenMoveCalledThenNoChange()
+		{
+			// Arrange
+			var robot = new Robot();
+			Assert.False(robot.IsOnBoard());
+
+			// Act Assert - Move
+			robot.Move();
+			Assert.False(robot.IsOnBoard());
+			Assert.Equal(string.Empty, robot.Report());
+		}
+
+		/// <summary>
+		/// This assumes & asserts starting direction is NORTH.
+		/// </summary>
+		[Fact]
+		public void GivenRobotOffBoardWhenRotatesCalledThenNoChangesInDirection()
+		{
+			// Arrange
+			var robot = new Robot();
+			Assert.False(robot.IsOnBoard());
+			var direction = robot.Facing;
+			Assert.Equal(Direction.NORTH, direction);
+
+			// Act Assert - Left
+			robot.Left();
+			Assert.Equal(Direction.NORTH, robot.Facing);
+
+			// Act Assert - Right
+			robot.Right();
+			Assert.Equal(Direction.NORTH, robot.Facing);
+		}
+
+		[Fact]
+		public void Given2PlaceCommandsThenRobotReportsCorrectly()
+		{
+			// Arrange
+			var robot = new Robot();
+			robot.Place(0, 0, Direction.NORTH);
+			Assert.Equal("0,0,NORTH", robot.Report());
+
+			// Act - 2nd Place command
+			robot.Place(3, 3, Direction.EAST);
+
+			// Assert robot at new location
+			Assert.Equal("3,3,EAST", robot.Report());
+		}
 	}
 }
