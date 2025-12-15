@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ToyRobot_Console/ToyRobot_Console.csproj" />
+  <Project Path="ToyRobot_Tests/ToyRobot_Tests.csproj" />
+</Solution>
