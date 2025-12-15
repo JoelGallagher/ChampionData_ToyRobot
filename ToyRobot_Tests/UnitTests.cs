@@ -1,16 +1,42 @@
-﻿namespace ToyRobot_Tests
+﻿using ToyRobot_Console;
+using Xunit;
+
+namespace ToyRobot_Tests
 {
 	public class Tests
 	{
-		[SetUp]
-		public void Setup()
+		[Fact]
+		public void GivenStartingDataWhenReportCorrectDataReturned()
 		{
+			// Arrange
+			var robot = new Robot();
+			var x = 2;
+			var y = 3;
+			var facing = "NORTH";
+
+			// Act
+			robot.Place(x, y, facing);
+
+			// Assert
+			var report = robot.Report();
+			Assert.Equal($"{x},{y},{facing}", report);
 		}
 
-		[Test]
-		public void Test1()
+		[Fact]
+		public void GivenStart00NorthWhenMoveThenCorrectMovementReported()
 		{
-			Assert.Pass();
+			// Arrange
+			var robot = new Robot();
+			robot.Place(0, 0, "NORTH");
+			var report = robot.Report();
+			Assert.Equal("0,0,NORTH", report);
+
+			// Act
+			robot.Move();
+
+			// Assert
+			report = robot.Report();
+			Assert.Equal("0,1,NORTH", report);
 		}
 	}
 }
