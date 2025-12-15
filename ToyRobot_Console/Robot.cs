@@ -25,19 +25,19 @@
 			switch (Facing)
 			{
 				case "NORTH":
-					Y += 1;
+					if (Y < Board.TableHeight) Y += 1;
 					break;
 
 				case "SOUTH":
-					Y -= 1;
+					if (Y > 0) Y -= 1;
 					break;
 
 				case "EAST":
-					X += 1;
+					if (X < Board.TableHeight) X += 1;
 					break;
 
 				case "WEST":
-					X -= 1;
+					if (X > 0) X -= 1;
 					break;
 			}
 		}

@@ -23,7 +23,7 @@ namespace ToyRobot_Tests
 		}
 
 		[Fact]
-		public void GivenStart00NorthWhenMoveThenCorrectMovementReported()
+		public void GivenStartWhenMoveNorthThenCorrectMovementReported()
 		{
 			// Arrange
 			var robot = new Robot();
@@ -37,6 +37,59 @@ namespace ToyRobot_Tests
 			// Assert
 			report = robot.Report();
 			Assert.Equal("0,1,NORTH", report);
+		}
+
+		// todo south east west, bring them into other tests
+
+		/// <summary>
+		/// Robot starts out 2 spaces from edge.
+		/// | | R
+		/// Moves west once, now on the edge.
+		/// |R|
+		/// Tries to move west again, no movement.
+		/// |R|
+		/// </summary>
+		[Fact]
+		public void GivenRobotOnLeftEdgeWhenMoveWestThenNoMovement()
+		{
+			// Arrange
+			var robot = new Robot();
+			robot.Place(1, 0, "WEST");
+			Assert.Equal("1,0,WEST", robot.Report());
+
+			// Act
+			robot.Move();
+			Assert.Equal("0,0,WEST", robot.Report()); // confirm moved to edge
+
+			robot.Move(); // try to move off table
+						  // Assert
+			Assert.Equal("0,0,WEST", robot.Report()); // confirm no movement
+		}
+
+		/// <summary>
+		/// This tests the other 3 edges in one go.
+		/// </summary>
+		[Fact]
+		public void GivenRobotOnEdgesWhenMoveThenNoMovement()
+		{
+			// Bottom edge - SOUTH test
+			var robot = new Robot();
+			robot.Place(0, 0, "SOUTH");
+			Assert.Equal("0,0,SOUTH", robot.Report()); // confirm on southern edge
+			robot.Move();
+			Assert.Equal("0,0,SOUTH", robot.Report()); // confirm no movement
+
+			// Right edge - EAST test
+			robot.Place(Board.TableWidth, 0, "EAST");
+			Assert.Equal("4,0,EAST", robot.Report()); // confirm on eastern edge
+			robot.Move();
+			Assert.Equal("4,0,EAST", robot.Report()); // confirm no movement
+
+			// Top edge - NORTH test
+			robot.Place(0, Board.TableHeight, "NORTH");
+			Assert.Equal("0,4,NORTH", robot.Report()); // confirm on northern edge
+			robot.Move();
+			Assert.Equal("0,4,NORTH", robot.Report()); // confirm no movement
 		}
 	}
 }
